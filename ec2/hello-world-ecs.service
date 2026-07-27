@@ -1,0 +1,14 @@
+[Unit]
+Description=Hello World Spring Boot App
+After=network.target
+
+[Service]
+User=ec2-user
+WorkingDirectory=/opt/hello-world-ecs
+ExecStart=/usr/bin/java -jar /opt/hello-world-ecs/hello-world-ecs.jar --server.port=80
+Restart=on-failure
+RestartSec=5
+SuccessExitStatus=143
+
+[Install]
+WantedBy=multi-user.target
